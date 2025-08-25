@@ -53,7 +53,4 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation(libs.okhttp)
-    
-    // 如果需要原始的 LayoutContainer 功能（不推荐，但兼容旧代码）
-     implementation("org.jetbrains.kotlin:kotlin-android-extensions-runtime:1.9.0")
 }

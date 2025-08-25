@@ -719,12 +719,8 @@ class LunarCalendarDialog(
                 }
             }
 
-            //周末样式的 - 使用更安全的位置计算
-            val positionInMonth = try {
-                (adapterPosition.takeIf { it != RecyclerView.NO_POSITION } ?: 0) % 42
-            } catch (e: Exception) {
-                0
-            }
+            //周末样式的
+            val positionInMonth = adapterPosition % 42
             if (positionInMonth % 7 == 0 || (positionInMonth + 1) % 7 == 0) {
                 if (!day.isSelected) {
                     dayOfMonth.setTextColor(

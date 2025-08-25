@@ -318,11 +318,7 @@ class HiAdapter(context: Context) : Adapter<ViewHolder>() {
     }
 
     override fun onViewDetachedFromWindow(holder: ViewHolder) {
-        val position = try {
-            holder.adapterPosition.takeIf { it != RecyclerView.NO_POSITION } ?: -1
-        } catch (e: Exception) {
-            -1
-        }
+        val position = holder.adapterPosition
         if (isHeaderPosition(position) || isFooterPosition(position))
             return
         val itemPosition = position - getHeaderSize()
