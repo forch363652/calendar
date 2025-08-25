@@ -1,10 +1,8 @@
 package cn.nio.calendardemo.item
 
-import android.view.View
-import android.view.ViewGroup
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import cn.nio.calendardemo.LunarCalendarDialog
+import cn.nio.calendardemo.R
 import cn.nio.calendardemo.databinding.ItemMonthBinding
 
 /**
@@ -18,7 +16,7 @@ class MonthDataItem(
     private lateinit var binding: ItemMonthBinding
 
     override fun getItemLayoutRes(): Int {
-        return cn.nio.calendardemo.R.layout.item_month
+        return R.layout.item_month
     }
 
     override fun onBindData(holder: HiViewHolder, position: Int) {
@@ -31,7 +29,8 @@ class MonthDataItem(
         monthData.days.map {
             hiDataItems.add(DayDataItem(it, onDaySelected))
         }
-        hiadapter?.addItems(hiDataItems,false)
+        //能让国庆节假日都下标显示出来
+        hiadapter?.addItems(hiDataItems,true)
 
         binding.daysRecyclerView.adapter = hiadapter
 //        binding.daysRecyclerView.adapter = daysHiAdapter
